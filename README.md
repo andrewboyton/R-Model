@@ -1,4 +1,4 @@
-# R-Model
+# RModel
 [The Relationship Lab](https://therelationshiplab.co)
 
 # Influencers
