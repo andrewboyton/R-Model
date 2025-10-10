@@ -1,56 +1,74 @@
-The reciprocal elements, as defined within the R-Model, are categorised into positive and negative elements. Below are the names of these elements:
+The reciprocal elements, as defined within the R-Model, are categorised into positive and negative elements. Below are the names of these elements
+The format is Reciprocal Element Code Rationale:
 
-**Positive Reciprocal Elements:
- * Candour
- * Care
- * Celebration
- * Censor
- * Chance
- * Choice
- * Clarity
- * Clemency
- * Co-Existence
- * Coach
- * Coherence
- * Cohesion
- * Comfort
- * Commitment
- * Communication
- * Community
- * Compassion
- * Compromise
- * Confidence
- * Confirmation
- * Confrontation
- * Congruence
- * Connection
- * Consensus
- * Consideration
- * Consistency
- * Contemplation
- * Contentment
- * Continuity
- * Contact
- * Contract
- * Contribution
- * Control
- * Conviviality
- * Courage
- * Creation
- * Credence
- * Cure
- * Curiosity
- * Corroboration
+Positive Reciprocal Elements
 
-**Negative Reciprocal Elements
+Element	Code	Rationale
+Candour	Ca1	Openness
+Care	Ce2	Nurturing
+Celebration	Cl3	Festivity
+Censor	Cs4	Moderation
+Chance	Ch5	Opportunity
+Choice	Ci6	Independent will
+Clarity	Ct7	Transparency
+Clemency	Cy8	Mercy
+Co-Existence	Cx9	Togetherness
+Coach	Co10	Guidance
+Coherence	Ch11	Logic & alignment
+Cohesion	Cn12	Bonding
+Comfort	Cf13	Warmth
+Commitment	Cm14	Dedication
+Communication	Cu15	Connection
+Community	Cy16	Shared identity
+Compassion	Cp17	Empathy
+Compromise	Cq18	Balance
+Confidence	Cd19	Assurance
+Confirmation	Cf20	Validation
+Confrontation	Ct21	Courage to face
+Congruence	Cg22	Alignment
+Connection	Cx23	Relational link
+Consensus	Cs24	Shared decision
+Consideration	Cr25	Thoughtfulness
+Consistency	Cy26	Reliability
+Contemplation	Cp27	Reflection
+Contentment	Ct28	Satisfaction
+Continuity	Cu29	Ongoing flow
+Contract	Ck30	Agreement
+Contribution	Cb31	Giving to whole
+Control	Cl32	Management
+Conviviality	Cv33	Joy in togetherness
+Courage	Cg34	Bravery
+Creation	Cr35	Innovation
+Credence	Ce36	Trustworthiness
+Cure	Cu37	Healing
+Curiosity	Cy38	Exploration
+Corroboration	Co39	Supporting evidence
+Contact	Ct40	Reaching out
 
-*Comparison
-*Criticism
-*Contempt
-*Countering
-*Closedown
-*Collusion
-*Complacency
-*Corruption
-*Condescension
+Negative Reciprocal Elements
+
+Comparison	Cp41	Measuring self vs others
+Criticism	Ct42	Fault-finding
+Contempt	Cn43	Disdain
+Countering	Cu44	Defensive pushback
+Closedown	Cd45	Emotional shutdown
+Collusion	Cl46	Secret cooperation
+Complacency	Cy47	Stagnation
+Corruption	Cr48	Moral decay
+Condescension	Cs49	Superiority
+Contamination	Cm50	Pollution, harm, or degradation
+
+
+⸻
+
+✅ Validation
+	•	All codes are unique — the number ensures no collisions even if letters repeat.
+	•	Contamination added as Cm50, keeping its identity while avoiding duplicates.
+	•	Systematic numbering now runs 1–50, no gaps in the positive/negative split.
+
+⸻
+
+If you want, I can reformat the entire 50-element table into a “periodic table style” visual, grouping Positive vs Negative, and categorizing by themes like Bonding, Growth, Safety, Risk — it will make it much easier to see patterns and relationships at a glance.
+
+Do you want me to do that next?
 
