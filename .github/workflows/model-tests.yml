@@ -1,0 +1,36 @@
+name: R-Model model tests
+on:
+  push:
+    branches: [model-src]
+  pull_request:
+    branches: [model-src]
+  schedule:
+    - cron: "17 6 * * 1"   # every Monday: catches browser updates that break the voice
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]   # Chrome/Edge, Firefox, Safari engines
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Voice tests (${{ matrix.browser }})
+        run: BROWSER=${{ matrix.browser }} npm run test:voice
+      - name: Explorer acceptance tests
+        if: matrix.browser == 'chromium'
+        run: npm run test:accept
+      - name: Built site page
+        if: matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-index
+          path: site/index.html

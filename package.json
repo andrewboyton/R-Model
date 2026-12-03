@@ -1,0 +1,28 @@
+{
+  "name": "rmodel",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@react-three/drei": "9.114.0",
+    "@react-three/fiber": "8.17.10",
+    "lucide-react": "^0.454.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.169.0",
+    "esbuild": "0.24.0",
+    "typescript": "^5.6.3",
+    "playwright": "^1.48.0"
+  },
+  "scripts": {
+    "build": "bash build.sh",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:voice": "node tests/voice.cjs",
+    "test:accept": "node tests/accept.cjs",
+    "test": "npm run typecheck && npm run build && npm run test:voice && npm run test:accept"
+  }
+}

@@ -1,0 +1,287 @@
+/**
+ * R-Model Voice Library
+ * Everyday words people say aloud, tell themselves, feel and notice in the body when each R-Model element
+ * is sent, lands, or is missing, plus each Hunger met and unmet and each Discomfort Response.
+ *
+ * Every array that describes a landing is ordered mild → strong, so intensity picks the line.
+ * Body lines follow the bodily-maps research (Nummenmaa et al. 2014): anger as heat in the head, arms and
+ * chest; fear and anxiety in the chest; sadness as heaviness and less energy in the limbs; shame as heat
+ * in the face and a wish to shrink; love and happiness as warmth through the whole body. Hurt is spoken
+ * in physical-pain words (Eisenberger 2012). Flooding during conflict is a racing heart and narrowed
+ * attention (Gottman). Safe touch and responsiveness settle threat (Coan et al. 2006).
+ *
+ * The lines are written examples in British everyday speech, modelled on published research and clinical
+ * phrase lists (cited in REFS); they are not verbatim quotations from participants.
+ */
+
+export const VOICE_REFS = {
+  gottman: "Gottman, J. M. (1994). What Predicts Divorce? The Four Horsemen (criticism, contempt, defensiveness, stonewalling) and flooding.",
+  repair: "Gottman Institute. Repair Checklist: I feel, Sorry, Get to yes, I need to calm down, Stop action, I appreciate.",
+  johnson: "Johnson, S. (2008). Hold Me Tight. Attachment protest and the Demon Dialogues; 'Are you there for me?'",
+  nummenmaa: "Nummenmaa, L., Glerean, E., Hari, R., & Hietanen, J. K. (2014). Bodily maps of emotions. PNAS, 111(2), 646–651.",
+  eisenberger: "Eisenberger, N. I. (2012). The pain of social disconnection. Nature Reviews Neuroscience, 13, 421–434.",
+  leary: "Leary, M. R., et al. (1998). The causes, phenomenology, and consequences of hurt feelings. JPSP, 74(5), 1225–1237.",
+  jack: "Jack, D. C. (1991). Silencing the Self; Silencing the Self Scale (Jack & Dill, 1992).",
+  kross: "Kross, E., et al. (2014); Moser et al. (2017). Distanced (third-person) self-talk and emotion regulation.",
+  gable: "Gable, S. L., Reis, H. T., Impett, E. A., & Asher, E. R. (2004). Capitalization and active-constructive responding. JPSP, 87(2), 228–245.",
+  algoe: "Algoe, S. B. (2012). Find, remind, and bind: the functions of gratitude in everyday relationships.",
+  linehan: "Linehan, M. M. (1997). Validation and psychotherapy; the six levels of validation.",
+  beck: "Beck, A. T. (1988). Love Is Never Enough; automatic thoughts and cognitive distortions in couples.",
+  cacioppo: "Hawkley, L. C., & Cacioppo, J. T. (2010). Loneliness matters. Ann Behav Med, 40(2), 218–227.",
+  coan: "Coan, J. A., Schaefer, H. S., & Davidson, R. J. (2006). Lending a hand. Psychological Science, 17(12), 1032–1039.",
+  sweet: "Sweet, P. L. (2019). The sociology of gaslighting. American Sociological Review, 84(5), 851–875.",
+  tangney: "Tangney, J. P., Stuewig, J., & Mashek, D. J. (2007). Moral emotions: shame (hide, shrink) and guilt (repair).",
+  berne: "Berne, E. (1961, 1964). Stimulus, recognition and structure hungers.",
+  porges: "Porges, S. W. (2011). The Polyvagal Theory: safety, mobilisation and shutdown states.",
+};
+
+/* ------------------------------------------------------------------ */
+/* C-Matrix elements                                                    */
+/* said: what is said aloud. send: inside the sender. land: inside the  */
+/* receiver (mild → strong). absent: when it is missing (positive only) */
+/* ------------------------------------------------------------------ */
+export const ELEMENT_VOICES = {
+  1: { name: "Care", refs: ["coan", "algoe", "nummenmaa"],
+    said: ["Have you eaten? I'll make you something.", "Come here. You look shattered.", "I've got this tonight, you go and rest."],
+    send: { thoughts: ["They've had a rough week. Let me do something.", "I want them to feel looked after."], emotions: ["Tender. Protective.", "Soft towards them."], body: ["Warm in the chest.", "Hands want to do something useful."] },
+    land: { thoughts: ["Oh. That's nice of them.", "They actually noticed I was struggling.", "They've got me. I don't have to hold it all."], emotions: ["Touched.", "Looked after. Grateful.", "Safe. Really safe."], body: ["Shoulders drop a bit.", "Warmth spreading through my chest.", "Whole body softens. I can breathe out."] },
+    absent: { thoughts: ["Does anyone even notice when I'm not ok?", "I do everything for everyone and nobody does it for me."], emotions: ["Uncared for. Lonely in it.", "Resentful, if I'm honest."], body: ["Cold. Bone tired.", "A hollow feeling in my stomach."] } },
+  2: { name: "Communication", refs: ["repair", "johnson"],
+    said: ["Can we talk about earlier? I'd like to understand.", "Here's what's going on for me.", "Tell me what you meant by that."],
+    send: { thoughts: ["I need to say this properly, not blurt it.", "If I don't say it, it'll fester."], emotions: ["A bit nervous. Hopeful.", "Steady."], body: ["Breath catching before I start.", "Throat a bit tight, then it eases."] },
+    land: { thoughts: ["Ok, they're telling me. Good.", "Right, that makes more sense now.", "We can actually talk. Thank god."], emotions: ["Relieved.", "Included.", "Close to them."], body: ["Jaw unclenches.", "Breathing slows down.", "That knot in my stomach's gone."] },
+    absent: { thoughts: ["I have to guess everything.", "Why won't you just tell me what's wrong?"], emotions: ["Shut out.", "Anxious, not knowing."], body: ["On alert, reading every look.", "Chest tight from waiting."] } },
+  3: { name: "Contracting", refs: ["repair", "berne"],
+    said: ["So shall we agree: you do Mondays, I'll do Thursdays?", "What do we both want out of this?", "Let's be clear about what we're signing up for."],
+    send: { thoughts: ["Let's pin this down so we don't keep fighting about it.", "Fair's fair. Both of us need a say."], emotions: ["Practical. Hopeful.", "Respectful."], body: ["Sitting up, focused.", "Calm, clear head."] },
+    land: { thoughts: ["Good, we know where we stand.", "They want it to work for me too.", "We've got a plan. We're a team."], emotions: ["Reassured.", "Respected.", "Trusting."], body: ["Settles my stomach.", "Head feels clearer.", "Easy in my body. Nothing to brace for."] },
+    absent: { thoughts: ["Nobody ever agrees anything, it just happens to me.", "The rules keep changing."], emotions: ["Unsettled.", "Taken for granted."], body: ["Restless, can't settle.", "Tension in my neck."] } },
+  4: { name: "Connection", refs: ["johnson", "coan", "nummenmaa"],
+    said: ["I missed you today.", "Come and sit with me.", "I love this, just us."],
+    send: { thoughts: ["I just want to be near them.", "This is what I've been missing."], emotions: ["Warm. Fond.", "Longing, a bit."], body: ["Reaching out without thinking.", "Smiling before I know it."] },
+    land: { thoughts: ["Oh, they want me here.", "We're alright, aren't we.", "This is home. This is us."], emotions: ["Warm.", "Close. Loved.", "Full up. Belonging."], body: ["Warmth through my chest.", "Face softening, eyes go soft.", "Whole body warm and heavy, in a good way."] },
+    absent: { thoughts: ["We're like flatmates.", "Are you there for me? Do I even matter to you?"], emotions: ["Lonely, even with them in the room.", "Aching for them."], body: ["Empty in my chest.", "Heavy, flat, nothing in my arms."] } },
+  5: { name: "Contribution", refs: ["algoe"],
+    said: ["I sorted the bills so you don't have to.", "I can help with that.", "Let me take some of it."],
+    send: { thoughts: ["We're in this together, I'll do my bit.", "I like being useful to us."], emotions: ["Proud. Generous.", "Satisfied."], body: ["Energy in my arms.", "Busy in a good way."] },
+    land: { thoughts: ["That's a weight off.", "They're pulling their weight.", "We're building something, both of us."], emotions: ["Grateful.", "Supported.", "Proud of us."], body: ["Lighter.", "Shoulders loosen.", "A deep breath out."] },
+    absent: { thoughts: ["It's all on me. Always.", "Why am I the only one doing anything?"], emotions: ["Resentful.", "Worn out and alone with it."], body: ["Aching back. Knackered.", "Tight jaw from biting my tongue."] } },
+  6: { name: "Commitment", refs: ["gottman", "johnson"],
+    said: ["I'm not going anywhere.", "We'll get through this.", "I choose you. Still."],
+    send: { thoughts: ["Even on the bad days, this is who I want.", "I'm in this for the long haul."], emotions: ["Steady. Loyal.", "Determined."], body: ["Grounded, feet on the floor.", "Calm in my belly."] },
+    land: { thoughts: ["They mean it.", "I can stop waiting for the other shoe to drop.", "They're staying. We're solid."], emotions: ["Secure.", "Deeply safe.", "Trusting. Held."], body: ["Something unclenches deep down.", "My breathing goes long and slow.", "Rooted. Calm right through."] },
+    absent: { thoughts: ["One foot out the door, that's what it feels like.", "Am I just waiting to be left?"], emotions: ["Insecure.", "Scared they'll go."], body: ["Stomach dropping.", "Can't sleep properly."] } },
+  7: { name: "Confrontation", refs: ["gottman", "repair", "nummenmaa"],
+    said: ["I need to say something and it's not easy.", "When you did that, I felt really let down.", "That's not ok with me."],
+    send: { thoughts: ["I have to say it or I'll resent them.", "Say the thing, not the person."], emotions: ["Nervous but clear.", "Angry, but it's clean anger."], body: ["Heart thumping.", "Heat in my face, steady voice."] },
+    land: { thoughts: ["Ok. That's fair, actually.", "Ouch. But they're being straight with me.", "They care enough to tell me. Right."], emotions: ["Uncomfortable.", "Stung, a bit.", "Respected underneath it."], body: ["Heat in my cheeks.", "Heart goes faster.", "Settles once it's said."] },
+    absent: { thoughts: ["Nobody ever says anything, it just simmers.", "I can feel something's wrong and no one's saying it."], emotions: ["Uneasy.", "Walking on eggshells."], body: ["Tight shoulders all the time.", "Holding my breath."] } },
+  8: { name: "Contentment", refs: ["porges", "nummenmaa"],
+    said: ["This is nice, isn't it?", "I don't need anything else right now.", "I'm happy, you know."],
+    send: { thoughts: ["Nowhere to be. Just this.", "This is enough."], emotions: ["Content. Peaceful.", "Grateful."], body: ["Loose. Easy.", "Breathing low in my belly."] },
+    land: { thoughts: ["They're happy with me. With us.", "We don't have to fix anything.", "This is the good bit. Remember this."], emotions: ["Calm.", "Peaceful.", "Quietly happy."], body: ["Body goes soft.", "Belly relaxed, breathing slow.", "Warm and sleepy."] },
+    absent: { thoughts: ["There's always something wrong.", "When do we ever just relax?"], emotions: ["Restless. Dissatisfied.", "Never quite at peace."], body: ["Fidgety.", "Can't sit still."] } },
+  9: { name: "Censoring", refs: ["jack", "gottman"],
+    said: ["Maybe not the time to get into that.", "Forget it, it doesn't matter.", "It's fine. Nothing. I'm fine."],
+    send: { thoughts: ["Pick your moment. Not now.", "Not worth the row. I don't speak up when I know it'll cause an argument."], emotions: ["Careful.", "Swallowing it. Quietly angry underneath."], body: ["Holding my tongue.", "Lump in my throat, jaw clamped shut."] },
+    land: { thoughts: ["They're choosing their words. Fair enough.", "Fine? It's clearly not fine. What aren't they saying?", "There's a wall going up and I can't see behind it."], emotions: ["A bit uneasy.", "Shut out.", "Anxious. Suspicious."], body: ["Something tight in my chest.", "Scanning their face.", "Stomach churning."] },
+    absent: { thoughts: ["They say everything, no filter.", "Did they have to say that in front of everyone?"], emotions: ["Exposed.", "Embarrassed."], body: ["Face hot.", "Wincing."] } },
+  10: { name: "Creation", refs: ["gable"],
+    said: ["What if we did something completely different this year?", "I've had an idea for us.", "Let's make something together."],
+    send: { thoughts: ["We could build something here.", "Imagine if we actually did it."], emotions: ["Excited.", "Alive."], body: ["Buzzing.", "Leaning forward."] },
+    land: { thoughts: ["Ooh, go on.", "That's exciting, actually.", "We've got a future. Something to grow."], emotions: ["Curious.", "Excited.", "Hopeful. Inspired."], body: ["A lift in my chest.", "Energy coming back.", "Fizzing. Wide awake."] },
+    absent: { thoughts: ["Same old, every week.", "We're just going through the motions."], emotions: ["Stuck. Bored.", "Stale."], body: ["Sluggish.", "Heavy limbs."] } },
+  11: { name: "Curing", refs: ["repair", "tangney"],
+    said: ["I'm sorry. I really messed up, I can see my part in this.", "Can we start again?", "I forgive you. Let's put it down."],
+    send: { thoughts: ["I want to put this right, not win it.", "Let it go. Holding on is hurting me too."], emotions: ["Humble. Sorry.", "Relieved to let it go."], body: ["Chest opens.", "A long breath out."] },
+    land: { thoughts: ["They're owning it. Ok.", "Maybe we can come back from this.", "We're mending. We actually are."], emotions: ["Softening.", "Relieved.", "Forgiving. Close again."], body: ["Tension drains out.", "Tears close, good tears.", "Whole body unwinds."] },
+    absent: { thoughts: ["It never gets resolved, it just gets buried.", "They'll never say sorry."], emotions: ["Bitter.", "Hurt that won't heal."], body: ["Old ache in my chest.", "Tight, all the time."] } },
+  12: { name: "Congruence", refs: ["linehan", "kross"],
+    said: ["Honestly? I'm scared, not angry.", "I want to be straight with you about how I feel.", "What I'm saying is what I mean."],
+    send: { thoughts: ["Inside and outside matching. That feels right.", "No act. Just me."], emotions: ["Clear. Real.", "Vulnerable but solid."], body: ["Settled in my gut.", "Voice steady."] },
+    land: { thoughts: ["I believe them.", "What you see is what you get with them.", "I know where I am with them. Totally."], emotions: ["Trusting.", "Safe.", "Moved."], body: ["Body relaxes, no need to read between lines.", "Easy breathing.", "Calm all through."] },
+    absent: { thoughts: ["They say they're fine but their face says otherwise.", "Which version of them is real?"], emotions: ["Confused.", "Wary."], body: ["Watching, braced.", "Stomach uneasy."] } },
+  13: { name: "Contemplation", refs: ["kross", "gottman"],
+    said: ["Let me sit with that before I answer.", "Can we take a break and come back in twenty minutes?", "I want to think about what you said."],
+    send: { thoughts: ["Slow down. What's actually going on for you here?", "Not now, I'm too wound up. Breathe first."], emotions: ["Calmer.", "Thoughtful."], body: ["Breathing slowing down.", "Heart coming back down."] },
+    land: { thoughts: ["They're taking it seriously.", "They're not just reacting. Good.", "They're thinking about us. That means a lot."], emotions: ["Patient.", "Respected.", "Hopeful."], body: ["Settles me.", "Pace slows in my chest.", "Calm."] },
+    absent: { thoughts: ["Everything's a knee-jerk.", "We never stop and think."], emotions: ["Frazzled.", "On edge."], body: ["Wired.", "Heart racing all the time."] } },
+  14: { name: "Consideration", refs: ["linehan", "jack"],
+    said: ["Would that work for you?", "I thought about what you'd want.", "I didn't want to book it without checking with you."],
+    send: { thoughts: ["How will this land for them?", "Their needs count as much as mine."], emotions: ["Thoughtful. Kind.", "Respectful."], body: ["Soft, attentive.", "Leaning in."] },
+    land: { thoughts: ["They thought of me.", "I'm on their mind. Nice.", "I matter to them."], emotions: ["Respected.", "Valued.", "Touched."], body: ["Warmth in my chest.", "Small smile.", "Whole body eases."] },
+    absent: { thoughts: ["Nobody checks with me.", "It's like I don't exist in their plans."], emotions: ["Overlooked.", "Unimportant."], body: ["Deflated.", "Shrinking a bit."] } },
+  15: { name: "Controling", refs: ["sweet", "gottman", "jack"],
+    said: ["Let me sort the booking, I know the system.", "We agreed the budget, so let's check before we spend.", "Who were you texting? Show me."],
+    send: { thoughts: ["Someone has to keep this on track.", "If I don't control this it'll all go wrong. They can't be trusted with it."], emotions: ["Responsible. A bit anxious.", "Gripping. Irritated."], body: ["Busy, organising.", "Jaw tight, voice sharp, tense hands."] },
+    land: { thoughts: ["Fine, they've got it in hand.", "I'm not really allowed to decide this, am I.", "I have to check everything with them. When did that happen?"], emotions: ["Relieved, or a bit managed.", "Irritated. Small.", "Trapped. Afraid of getting it wrong."], body: ["Neutral, carry on.", "Tight chest, braced.", "Walking on eggshells, holding my breath, making myself small."] },
+    absent: { thoughts: ["Nobody's steering this.", "It's chaos, nobody takes charge of anything."], emotions: ["Unsafe. Adrift.", "Anxious."], body: ["Unsettled.", "Restless, can't relax."] } },
+  16: { name: "Choice", refs: ["jack"],
+    said: ["It's your call, I'll back you.", "I'm choosing this. Not because I have to.", "What would you like to do?"],
+    send: { thoughts: ["I'm here because I want to be.", "I get a say, and so do they."], emotions: ["Free. Clear.", "Confident."], body: ["Upright, open.", "Easy breathing."] },
+    land: { thoughts: ["I get a say. Good.", "They trust me to decide.", "I'm free, and I still choose us."], emotions: ["Respected.", "Free.", "Grown up. Equal."], body: ["Chest opens out.", "Standing taller.", "Light."] },
+    absent: { thoughts: ["Whatever I do, it's already decided.", "I don't get a say in anything any more."], emotions: ["Powerless.", "Stuck."], body: ["Heavy, slumped.", "Tight, trapped feeling."] } },
+  17: { name: "Curiousity", refs: ["gable", "johnson"],
+    said: ["Tell me more, what was that like?", "What's going on for you?", "I want to understand you better."],
+    send: { thoughts: ["I want to get them, not fix them.", "There's more to this than I know."], emotions: ["Interested.", "Warm, open."], body: ["Leaning in.", "Eyes on them."] },
+    land: { thoughts: ["They actually want to know.", "Someone's interested in me.", "I can open up here."], emotions: ["Seen.", "Valued.", "Close. Understood."], body: ["Warmth in my face.", "Opening up, shoulders down.", "Words come easier."] },
+    absent: { thoughts: ["They never ask about me.", "They think they know me already."], emotions: ["Invisible.", "Bored. Lonely."], body: ["Deflated.", "Flat."] } },
+  18: { name: "Candour", refs: ["gottman", "repair", "linehan"],
+    said: ["Can I be honest with you?", "I don't agree, and here's why.", "I love you, and this isn't working for me."],
+    send: { thoughts: ["Kind, but true.", "They deserve the truth from me."], emotions: ["Nervous. Clear.", "Brave."], body: ["Heart up a bit.", "Clear voice."] },
+    land: { thoughts: ["Ok. At least I know.", "Fair point. Annoying, but fair.", "I can trust what they tell me."], emotions: ["A bit stung.", "Respected.", "Trusting."], body: ["Brief heat in the face.", "Settles quickly.", "Steady."] },
+    absent: { thoughts: ["I can never tell what they really think.", "Everyone's being polite and nothing's real."], emotions: ["Uncertain.", "Uneasy."], body: ["Guarded.", "Unsettled stomach."] } },
+  19: { name: "Closure", refs: ["repair", "gottman"],
+    said: ["Ok. I think we've sorted that.", "Are we good?", "Let's put it to bed."],
+    send: { thoughts: ["Done. We don't need to keep picking at it.", "Draw a line."], emotions: ["Relieved.", "Settled."], body: ["Long breath out.", "Shoulders drop."] },
+    land: { thoughts: ["Finished. Good.", "We actually resolved something.", "It's over and we're still us."], emotions: ["Relief.", "Peace.", "Light. Hopeful."], body: ["Body lets go.", "Lighter.", "Sleepy, safe."] },
+    absent: { thoughts: ["We never finish anything, it just gets dropped.", "It's going to come back up, I know it."], emotions: ["Unfinished.", "Uneasy, waiting."], body: ["Can't settle.", "Lying awake replaying it."] } },
+  20: { name: "Coherence", refs: ["beck", "kross"],
+    said: ["I think I see what keeps happening with us.", "It makes sense when you put it like that.", "Our story's hanging together again."],
+    send: { thoughts: ["It all fits. I can see the pattern.", "That's why I react like that."], emotions: ["Clear.", "Calm."], body: ["Clear head.", "Settled."] },
+    land: { thoughts: ["Oh. That's it, isn't it.", "It makes sense now.", "We understand ourselves. Both of us."], emotions: ["Relieved.", "Understood.", "Grounded."], body: ["Fog lifting.", "Head clears.", "Steady right through."] },
+    absent: { thoughts: ["None of it makes sense.", "I don't know why we keep doing this."], emotions: ["Confused.", "Lost."], body: ["Foggy.", "Head spinning."] } },
+  21: { name: "Cohesion", refs: ["johnson", "gottman"],
+    said: ["We're a team.", "Us against the problem, not each other.", "We'll figure it out together."],
+    send: { thoughts: ["Shoulder to shoulder.", "Whatever happens, we're on the same side."], emotions: ["Loyal.", "Strong."], body: ["Strong, upright.", "Warm and solid."] },
+    land: { thoughts: ["We're on the same side.", "We've got each other's backs.", "We can face anything like this."], emotions: ["Safe.", "Proud of us.", "Strong. Together."], body: ["Strength in my chest.", "Standing taller.", "Energised, solid."] },
+    absent: { thoughts: ["We're pulling in different directions.", "It's like we're on opposite teams."], emotions: ["Alone in it.", "Divided."], body: ["Pulled apart.", "Tense."] } },
+  22: { name: "Comfort", refs: ["coan", "porges", "nummenmaa"],
+    said: ["Come here. I've got you.", "It's alright. You're alright.", "Do you want a hug?"],
+    send: { thoughts: ["They just need holding.", "Don't fix it. Just be there."], emotions: ["Tender.", "Protective."], body: ["Arms open.", "Slowing my breathing for them."] },
+    land: { thoughts: ["Oh thank god.", "I'm not on my own with this.", "I'm safe. I can stop."], emotions: ["Soothed.", "Held.", "Safe enough to cry."], body: ["Breath slowing to match theirs.", "Heart calming down.", "Everything lets go, I could sleep."] },
+    absent: { thoughts: ["Nobody comes when I'm upset.", "I have to soothe myself. Always have."], emotions: ["Alone with it.", "Abandoned."], body: ["Shaky.", "Can't calm down."] } },
+  23: { name: "Community", refs: ["cacioppo"],
+    said: ["Let's have people round.", "They're like family to us.", "We should get involved."],
+    send: { thoughts: ["We're part of something bigger.", "Our people matter."], emotions: ["Belonging.", "Generous."], body: ["Lively.", "Open, warm."] },
+    land: { thoughts: ["We've got people.", "I belong here.", "We're held by more than just us."], emotions: ["Included.", "Belonging.", "Supported."], body: ["Relaxed.", "Warm.", "Light, energised."] },
+    absent: { thoughts: ["It's just us, cut off from everyone.", "Who would we even call?"], emotions: ["Isolated.", "Lonely."], body: ["Heavy.", "Sleeping badly."] } },
+  24: { name: "Confirmation", refs: ["gable", "algoe", "linehan"],
+    said: ["That's brilliant, I'm so proud of you!", "Thank you for doing that, it really helped.", "You're right, that makes total sense."],
+    send: { thoughts: ["I want them to know I see it.", "They deserve to hear it."], emotions: ["Proud of them.", "Grateful."], body: ["Smiling.", "Warm."] },
+    land: { thoughts: ["They noticed.", "They're proud of me.", "I'm good enough. I really am, to them."], emotions: ["Pleased.", "Valued.", "Seen. Lit up."], body: ["Warm face, a grin.", "Chest lifts.", "Glowing, all over."] },
+    absent: { thoughts: ["Nothing I do gets noticed.", "Would it kill them to say thanks?"], emotions: ["Unappreciated.", "Invisible."], body: ["Deflated.", "Slumping."] } },
+  25: { name: "Comparison", refs: ["beck", "leary"],
+    said: ["Why can't you be more like her?", "My ex never did that.", "Everyone else's partner manages it."],
+    send: { thoughts: ["Everyone else has it better.", "Why can't they just be like that?"], emotions: ["Dissatisfied.", "Envious."], body: ["Restless.", "Tight face."] },
+    land: { thoughts: ["Right. Not good enough, then.", "I'll never measure up.", "Maybe they'd be happier with someone else."], emotions: ["Hurt.", "Inadequate.", "Ashamed. Replaceable."], body: ["Sinking feeling.", "Heat in my face.", "Shrinking, stomach dropping."] } },
+  26: { name: "Contempt", refs: ["gottman", "tangney", "nummenmaa"],
+    said: ["Oh, here we go. Poor you.", "You're pathetic.", "(eye roll, a sneer, a laugh)"],
+    send: { thoughts: ["I'm better than this.", "They're beneath me."], emotions: ["Disgust.", "Superior. Cold."], body: ["Lip curls.", "Cold, hard face."] },
+    land: { thoughts: ["Did they just roll their eyes at me?", "They think I'm nothing.", "They despise me. How did we get here?"], emotions: ["Humiliated.", "Ashamed.", "Worthless. Crushed."], body: ["Face burning.", "Wanting to disappear.", "Sick to my stomach. Like I've been hit."] } },
+  27: { name: "Corruption", refs: ["sweet", "leary", "eisenberger"],
+    said: ["That never happened.", "You're imagining things.", "I don't know what you're talking about."],
+    send: { thoughts: ["They don't need to know.", "If I keep my story straight it's fine."], emotions: ["Guilty. Defensive.", "On edge."], body: ["Tight stomach.", "Watchful, careful face."] },
+    land: { thoughts: ["Something doesn't add up.", "Am I going mad? I know what I saw.", "How long has this been going on? Was any of it real?"], emotions: ["Suspicious.", "Confused, doubting myself.", "Betrayed. Devastated."], body: ["Stomach drops.", "Feel sick. Can't eat.", "Like the floor's gone. Shaking."] } },
+  28: { name: "Closedown", refs: ["gottman", "porges", "johnson"],
+    said: ["I'm not doing this.", "(silence, looks away, leaves the room)", "Whatever."],
+    send: { thoughts: ["I can't. I just can't right now.", "If I say anything it'll get worse."], emotions: ["Overwhelmed. Flooded.", "Numb."], body: ["Heart racing but going blank.", "Ears ringing, tunnel vision."] },
+    land: { thoughts: ["And they've gone quiet. Brilliant.", "I'm talking to a wall.", "They've left me. Even standing right there."], emotions: ["Frustrated.", "Abandoned.", "Desperate. Panicky."], body: ["Chest tight.", "Heart pounding.", "Frantic, can't sit still."] } },
+  29: { name: "Countering", refs: ["gottman"],
+    said: ["Yes, but you did it first.", "That's not fair, I was working all day.", "It's not my fault."],
+    send: { thoughts: ["I'm not taking the blame for this.", "They always make it my fault."], emotions: ["Defensive.", "Wronged."], body: ["Arms folded.", "Heat rising."] },
+    land: { thoughts: ["They're not listening.", "It's never their fault, is it.", "Nothing I say gets through."], emotions: ["Frustrated.", "Dismissed.", "Hopeless."], body: ["Jaw tightens.", "Heat in my chest.", "Head pounding."] } },
+  30: { name: "Criticism", refs: ["gottman", "leary", "nummenmaa"],
+    said: ["You always do this.", "You never think about anyone but yourself.", "What is wrong with you?"],
+    send: { thoughts: ["I'm sick of this. Why can't they just…", "They never change."], emotions: ["Angry.", "Fed up. Hurt underneath."], body: ["Heat in my face and arms.", "Voice getting louder."] },
+    land: { thoughts: ["Here we go again.", "Seriously? I can't win.", "So I'm the problem. I'm always the problem."], emotions: ["Stung.", "Attacked. Angry.", "Ashamed. Worthless."], body: ["Heat in my neck.", "Heart pounding, fists clenched.", "Flooded. Can't think straight."] } },
+};
+
+/* ------------------------------------------------------------------ */
+/* Hungers: met and unmet                                               */
+/* ------------------------------------------------------------------ */
+export const HUNGER_VOICES = {
+  stimulus: { refs: ["berne"], said: ["Let's do something, anything!", "I'm bored out of my mind."],
+    met: { thoughts: ["Ah, this is fun.", "I feel awake for once."], emotions: ["Lively."], body: ["Buzzing, alert."] },
+    unmet: { thoughts: ["Same four walls.", "I'm climbing the walls here.", "Nothing ever happens."], emotions: ["Bored.", "Restless, irritable."], body: ["Fidgety.", "Sluggish and twitchy at once."] } },
+  contact: { refs: ["coan", "berne"], said: ["Can I have a hug?", "Hold my hand."],
+    met: { thoughts: ["I needed that.", "Just this. Nothing else."], emotions: ["Soothed."], body: ["Skin warm, body melts a bit."] },
+    unmet: { thoughts: ["When did they last actually touch me?", "I'm starving for a hug."], emotions: ["Lonely.", "Aching."], body: ["Skin hungry.", "Cold, tense."] } },
+  structure: { refs: ["berne"], said: ["What's the plan for the week?", "Can we have a routine?"],
+    met: { thoughts: ["Good, I know what's happening.", "There's a rhythm to things."], emotions: ["Settled."], body: ["Calm, steady."] },
+    unmet: { thoughts: ["Everything's up in the air.", "I don't know what's happening from one day to the next."], emotions: ["Anxious.", "All over the place."], body: ["Can't settle.", "Sleep all over the place."] } },
+  safety: { refs: ["porges", "coan"], said: ["I need to know we're ok.", "Promise me you're not going anywhere."],
+    met: { thoughts: ["I can let my guard down.", "Nothing bad's coming."], emotions: ["Safe."], body: ["Breathing deep and slow."] },
+    unmet: { thoughts: ["Something's going to go wrong.", "I can't relax, not for a second.", "I'm bracing for the next thing."], emotions: ["Scared.", "On edge all the time."], body: ["Heart racing.", "Jumpy, shallow breathing."] } },
+  stillness: { refs: ["porges"], said: ["I just need five minutes of quiet.", "Can we just sit?"],
+    met: { thoughts: ["Quiet. Finally.", "Nothing to do but be here."], emotions: ["Peaceful."], body: ["Body goes still and heavy."] },
+    unmet: { thoughts: ["No let-up. Ever.", "I can't hear myself think."], emotions: ["Frazzled.", "Overwhelmed."], body: ["Wired.", "Buzzing head, tight neck."] } },
+  recognition: { refs: ["gable", "algoe", "berne"], said: ["Did you notice what I did?", "Would it hurt to say thanks?"],
+    met: { thoughts: ["They see me.", "That counted for something."], emotions: ["Valued."], body: ["Warm glow."] },
+    unmet: { thoughts: ["Nobody notices a thing I do.", "I could disappear and no one would clock it.", "What's the point in trying?"], emotions: ["Invisible.", "Resentful."], body: ["Deflated.", "Slumped."] } },
+  belonging: { refs: ["cacioppo", "leary"], said: ["I just want to feel part of things.", "Where do I fit in all this?"],
+    met: { thoughts: ["These are my people.", "I'm one of us."], emotions: ["Belonging."], body: ["Relaxed, open chest."] },
+    unmet: { thoughts: ["I'm on the outside looking in.", "Do I even fit here?", "Everyone's got someone but me."], emotions: ["Left out.", "Lonely. Unwanted."], body: ["Heavy chest.", "Sleeping badly, waking at three."] } },
+  sexual: { refs: ["nummenmaa"], said: ["I want you.", "We haven't been close like that in ages."],
+    met: { thoughts: ["They still want me.", "That's us. That's still there."], emotions: ["Desired. Close."], body: ["Warm, alive, loose."] },
+    unmet: { thoughts: ["Do they even fancy me any more?", "We're like flatmates.", "Am I not wanted?"], emotions: ["Rejected.", "Frustrated, lonely."], body: ["Tense, restless.", "Pulling away so I don't get hurt."] } },
+  justice: { refs: ["leary"], said: ["That's not fair.", "Why is it one rule for you and another for me?"],
+    met: { thoughts: ["That's fair. Even.", "We're square."], emotions: ["Respected."], body: ["Settled."] },
+    unmet: { thoughts: ["It's so unfair.", "One rule for them, another for me.", "I keep score because no one else will."], emotions: ["Indignant.", "Resentful."], body: ["Hot under the collar.", "Clenched jaw."] } },
+  autonomy: { refs: ["jack"], said: ["I need some space of my own.", "Let me decide this one."],
+    met: { thoughts: ["I'm my own person here.", "I can be me and be with them."], emotions: ["Free."], body: ["Room to breathe."] },
+    unmet: { thoughts: ["I've lost myself in this.", "I can't make a single decision on my own.", "Where did I go?"], emotions: ["Suffocated.", "Trapped."], body: ["Can't breathe properly.", "Wanting to bolt."] } },
+  incident: { refs: ["berne"], said: ["Something exciting, please!", "Let's go somewhere on a whim."],
+    met: { thoughts: ["That was a surprise!", "Didn't see that coming, love it."], emotions: ["Thrilled."], body: ["Adrenaline, grinning."] },
+    unmet: { thoughts: ["Nothing ever surprises me any more.", "Groundhog Day."], emotions: ["Flat.", "Bored."], body: ["Dull.", "Heavy."] } },
+  mastery: { refs: ["gable"], said: ["I finally cracked it!", "I want to get good at this."],
+    met: { thoughts: ["I can do this.", "Getting better every time."], emotions: ["Proud. Capable."], body: ["Standing tall."] },
+    unmet: { thoughts: ["I'm useless at everything.", "What am I even good at?", "I keep getting it wrong."], emotions: ["Inadequate.", "Frustrated."], body: ["Slumped.", "Tight in the chest."] } },
+  play: { refs: ["algoe"], said: ["Come on, let's be silly.", "Remember when we used to laugh?"],
+    met: { thoughts: ["We're laughing again.", "This is the old us."], emotions: ["Joyful. Light."], body: ["Belly laugh, loose all over."] },
+    unmet: { thoughts: ["Everything's so serious.", "When did we last laugh together?"], emotions: ["Grey. Joyless.", "Missing us."], body: ["Heavy.", "Stiff."] } },
+  expression: { refs: ["jack", "linehan"], said: ["I need to say how I feel.", "Let me finish!"],
+    met: { thoughts: ["I said it and the sky didn't fall.", "That's me, out loud."], emotions: ["Free. Relieved."], body: ["Chest open, throat clear."] },
+    unmet: { thoughts: ["I can't say what I really think.", "I look fine on the outside and inside I'm screaming.", "If I said it, it'd all kick off."], emotions: ["Bottled up.", "Angry underneath."], body: ["Lump in my throat.", "Pressure building in my chest."] } },
+  meaning: { refs: ["kross"], said: ["What are we doing all this for?", "This matters to me."],
+    met: { thoughts: ["This is worth it.", "I know why we're doing this."], emotions: ["Purposeful."], body: ["Energy, grounded."] },
+    unmet: { thoughts: ["What's the point of any of it?", "We're just existing."], emotions: ["Empty.", "Flat. Lost."], body: ["Heavy.", "Drained."] } },
+  transcendence: { refs: ["porges"], said: ["Look at that view.", "There's something bigger than us."],
+    met: { thoughts: ["We're small and that's ok.", "Part of something bigger."], emotions: ["Awe. Peace."], body: ["Goosebumps, wide open chest."] },
+    unmet: { thoughts: ["It's all so small and petty.", "Is this all there is?"], emotions: ["Hemmed in.", "Spiritless."], body: ["Closed in.", "Dull."] } },
+  status: { refs: ["leary", "gottman"], said: ["Don't talk down to me.", "I deserve some respect."],
+    met: { thoughts: ["They respect me.", "I'm an equal here."], emotions: ["Respected."], body: ["Head up, standing tall."] },
+    unmet: { thoughts: ["They talk down to me.", "I'm always one down here.", "Do I count for anything?"], emotions: ["Belittled.", "Humiliated."], body: ["Face hot.", "Shrinking."] } },
+};
+
+/* ------------------------------------------------------------------ */
+/* Discomfort Responses                                                 */
+/* ------------------------------------------------------------------ */
+export const DISCOMFORT_VOICES = {
+  Deflection: { refs: ["gottman", "beck"], said: ["Well, what about you?", "That's rich, coming from you."],
+    thoughts: ["It's not me, it's them. It's always them.", "Why's this on me?"], emotions: ["Defensive.", "Irritated."], body: ["Arms folded, chin up.", "Heat rising."] },
+  Discounting: { refs: ["jack", "beck"], said: ["It doesn't matter.", "Don't worry about me."],
+    thoughts: ["Doesn't matter what I need anyway.", "It's not a big deal. I'm being silly."], emotions: ["Small.", "Quietly sad."], body: ["Shoulders hunched.", "Voice going quiet."] },
+  Disbelief: { refs: ["beck", "leary"], said: ["Yeah, right.", "I'll believe it when I see it."],
+    thoughts: ["Don't buy it. Not for a second.", "They're only saying that."], emotions: ["Suspicious.", "Guarded."], body: ["Narrowed eyes.", "Braced, holding back."] },
+  Denial: { refs: ["beck"], said: ["There's no problem.", "We're fine. Honestly."],
+    thoughts: ["It's fine. It's fine. Not thinking about it.", "If I don't look at it, it isn't there."], emotions: ["Blank.", "Tense underneath."], body: ["Busy, keeping busy.", "Shallow breathing."] },
+  Distance: { refs: ["johnson", "gottman"], said: ["I need some space.", "I'm going out."],
+    thoughts: ["I need to get out of here. Just, space.", "Too close. Back off."], emotions: ["Cold.", "Detached."], body: ["Turning away.", "Wanting to leave the room."] },
+  Dissonance: { refs: ["beck"], said: ["I don't know what I want.", "I love you, I can't stand you."],
+    thoughts: ["I love them, I can't stand them, I don't know.", "Both things are true and it's doing my head in."], emotions: ["Torn.", "Confused."], body: ["Churning stomach.", "Head spinning."] },
+  Dissociation: { refs: ["porges"], said: ["Sorry, what?", "(blank face, goes quiet)"],
+    thoughts: ["I don't know. Everything's a bit far away.", "Like it's happening to someone else."], emotions: ["Numb.", "Nothing."], body: ["Hands feel far away.", "Foggy, floating, heavy."] },
+  Dehumanisation: { refs: ["gottman", "tangney"], said: ["You're not even a person to me.", "You disgust me."],
+    thoughts: ["I'm done. I don't even see them any more.", "They're just an object in the way."], emotions: ["Cold contempt.", "Nothing for them."], body: ["Cold, hard face.", "Looking through them."] },
+  Destroy: { refs: ["gottman", "nummenmaa"], said: ["I'm going to say it. I don't care any more.", "Fine. Let it all burn."],
+    thoughts: ["I want them to hurt like I'm hurting.", "Burn it all down."], emotions: ["Raging.", "Out of control."], body: ["Blood pounding in my head.", "Hot, shaking, fists tight."] },
+};
+
+/** Choose a line from an array, mild → strong by intensity (0–1), with a seeded tweak. */
+export function pickBy(arr, intensity = 0.5, seed = 0) {
+  if (!arr || !arr.length) return null;
+  if (arr.length === 1) return arr[0];
+  const i = Math.min(arr.length - 1, Math.max(0, Math.round(intensity * (arr.length - 1) + ((seed % 3) - 1) * 0.34)));
+  return arr[i];
+}
+
+/** Coverage summary, for the browser tab and tests. */
+export function voiceCoverage() {
+  const els = Object.values(ELEMENT_VOICES);
+  const count = (o) => (Array.isArray(o) ? o.length : o && typeof o === "object" ? Object.values(o).reduce((a, v) => a + count(v), 0) : 0);
+  const lines = els.reduce((a, e) => a + count(e.said) + count(e.send) + count(e.land) + count(e.absent), 0)
+    + Object.values(HUNGER_VOICES).reduce((a, h) => a + count(h.said) + count(h.met) + count(h.unmet), 0)
+    + Object.values(DISCOMFORT_VOICES).reduce((a, d) => a + count(d.said) + count(d.thoughts) + count(d.emotions) + count(d.body), 0);
+  return { elements: els.length, hungers: Object.keys(HUNGER_VOICES).length, discomforts: Object.keys(DISCOMFORT_VOICES).length, lines };
+}
